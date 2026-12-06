@@ -1,0 +1,122 @@
+/* custom.css: my own styles go here */
+
+:root {
+  --bs-primary: #214a34;
+  --bs-success: #214a34;
+  --bs-danger: #d84831;
+  --bs-warning: #e9a21a;
+  --bs-dark: #1f432f;
+  --bs-primary-rgb: 33, 74, 52;
+  --bs-success-rgb: 33, 74, 52;
+  --bs-danger-rgb: 216, 72, 49;
+  --bs-warning-rgb: 233, 162, 26;
+  --bs-dark-rgb: 31, 67, 47;
+  --bs-link-color: #214a34;
+  --bs-link-hover-color: #1b3828;
+  --bs-focus-ring-color: rgba(233, 162, 26, 0.25);
+}
+
+.section-title p .description-title {
+  color: #d84831;
+}
+
+.btn-primary,
+.btn-success {
+  --bs-btn-color: #fffdf8;
+  --bs-btn-bg: #214a34;
+  --bs-btn-border-color: #214a34;
+  --bs-btn-hover-color: #fffdf8;
+  --bs-btn-hover-bg: #1b3828;
+  --bs-btn-hover-border-color: #1b3828;
+  --bs-btn-active-color: #fffdf8;
+  --bs-btn-active-bg: #183323;
+  --bs-btn-active-border-color: #183323;
+  --bs-btn-disabled-color: #fffdf8;
+  --bs-btn-disabled-bg: #214a34;
+  --bs-btn-disabled-border-color: #214a34;
+}
+
+.btn-danger {
+  --bs-btn-color: #fffdf8;
+  --bs-btn-bg: #d84831;
+  --bs-btn-border-color: #d84831;
+  --bs-btn-hover-color: #fffdf8;
+  --bs-btn-hover-bg: #bd3b28;
+  --bs-btn-hover-border-color: #b33625;
+  --bs-btn-active-color: #fffdf8;
+  --bs-btn-active-bg: #b33625;
+  --bs-btn-active-border-color: #a83122;
+  --bs-btn-disabled-color: #fffdf8;
+  --bs-btn-disabled-bg: #d84831;
+  --bs-btn-disabled-border-color: #d84831;
+}
+
+.btn-warning {
+  --bs-btn-color: #283a2e;
+  --bs-btn-bg: #e9a21a;
+  --bs-btn-border-color: #e9a21a;
+  --bs-btn-hover-color: #283a2e;
+  --bs-btn-hover-bg: #d79212;
+  --bs-btn-hover-border-color: #cb8911;
+  --bs-btn-active-color: #283a2e;
+  --bs-btn-active-bg: #cb8911;
+  --bs-btn-active-border-color: #be800f;
+  --bs-btn-disabled-color: #283a2e;
+  --bs-btn-disabled-bg: #e9a21a;
+  --bs-btn-disabled-border-color: #e9a21a;
+}
+
+.btn-dark {
+  --bs-btn-color: #fffdf8;
+  --bs-btn-bg: #1f432f;
+  --bs-btn-border-color: #1f432f;
+  --bs-btn-hover-color: #fffdf8;
+  --bs-btn-hover-bg: #1b3828;
+  --bs-btn-hover-border-color: #1b3828;
+  --bs-btn-active-color: #fffdf8;
+  --bs-btn-active-bg: #183323;
+  --bs-btn-active-border-color: #183323;
+  --bs-btn-disabled-color: #fffdf8;
+  --bs-btn-disabled-bg: #1f432f;
+  --bs-btn-disabled-border-color: #1f432f;
+}
+
+/* Make the pickup time dropdown look like the other form fields
+   (the template styles inputs but not <select> boxes) */
+.book-a-table .php-email-form select {
+  font-size: 14px;
+  padding: 10px 15px;
+  box-shadow: none;
+  border-radius: 0;
+  color: var(--default-color);
+  background-color: color-mix(in srgb, var(--background-color), transparent 20%);
+  border-color: color-mix(in srgb, var(--default-color), transparent 80%);
+}
+
+.book-a-table .php-email-form select:focus {
+  border-color: var(--accent-color);
+}
+/* The template styles text and email boxes but not password boxes, so copy the same look */
+.contact .php-email-form input[type=password] {
+  color: var(--default-color);
+  background-color: color-mix(in srgb, var(--surface-color), transparent 50%);
+  border-color: color-mix(in srgb, var(--default-color), transparent 80%);
+  font-size: 14px;
+  padding: 10px 15px;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.contact .php-email-form input[type=password]:focus {
+  border-color: var(--accent-color);
+}
+/* Order page: make every meal picture the same height, cropped to fit the card */
+.order-item .card-img-top {
+  height: 200px;
+  object-fit: cover;
+}
+
+/* Keep the plus and minus box narrow */
+.extras-box {
+  max-width: 140px;
+}

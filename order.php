@@ -131,7 +131,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 $order_rows[] = array($item_id, 1 + $extras, $extras, $line_price);
             }
 
-            // If every meal passed the checks, SAVE THE ORDER
+            // If every meal passed the checks, then the order is saved
             if ($error == "") {
 
                 $user_id = $_SESSION["user_id"];
@@ -161,9 +161,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
     }
 
-    // ------------------------------------------------------------------
-    // B) CANCEL AN ORDER
-    // ------------------------------------------------------------------
+    
+    // cancelling an order. The cancel button is a small form with one hidden value: which order to cancel. It has name="cancel_order_id", so it only exists in $_POST when that form was used.
+    
     if (isset($_POST["cancel_order_id"])) {
 
         $cancel_id = (int)$_POST["cancel_order_id"];
@@ -181,9 +181,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 }
 
 
-// =====================================================================
-// 3) ASK THE DATABASE FOR TODAY'S MEALS (to show on the page)
-// =====================================================================
+
+// ask the database
+
 $show_form = false;
 $closed_message = "";
 
@@ -210,7 +210,7 @@ if ($today > 5) {
 include "includes/header.php";
 ?>
 
-    <!-- ===================== PAGE TITLE BANNER ===================== -->
+    <!-- page title banner-->
     <div class="page-title" data-aos="fade">
       <div class="container">
         <h1>Order</h1>
@@ -224,7 +224,7 @@ include "includes/header.php";
     </div>
 
     <?php if ($error != "" || $success != "") { ?>
-      <!-- Messages: red for an error, green for success -->
+      <!--  red for an error, green for success -->
       <div class="container mt-4">
         <?php if ($error != "") { ?>
           <div class="alert alert-danger"><?php echo $error; ?></div>
@@ -247,7 +247,7 @@ include "includes/header.php";
 
     <form action="order.php" method="post" id="order-form">
 
-      <!-- ===================== STEP 1: CHOOSE MEALS ===================== -->
+      <!-- choose meals -->
       <section id="choose-meals" class="section">
 
         <div class="container section-title" data-aos="fade-up">
@@ -309,7 +309,7 @@ include "includes/header.php";
       <!-- End Choose Meals -->
 
 
-      <!-- ===================== STEP 2: PICKUP DETAILS ===================== -->
+      <!-- pickup details -->
       <section id="pickup-details" class="book-a-table section">
 
         <div class="container section-title" data-aos="fade-up">
@@ -355,7 +355,7 @@ include "includes/header.php";
 
               <div class="text-center">
                 <p><strong>Total: <span id="order-total">$0.00</span></strong></p>
-                <!-- name="place_order" is how PHP knows THIS button was used -->
+                <!-- name="place_order" is how PHP knows that this button was used -->
                 <button type="submit" name="place_order" <?php if ($slots_left == 0) { echo "disabled"; } ?>>Place Order</button>
               </div>
 
@@ -371,7 +371,7 @@ include "includes/header.php";
     <?php } // end of: if (!$show_form) ... else ?>
 
 
-    <!-- ===================== MY ORDERS SECTION ===================== -->
+    <!-- order section for users -->
     <section id="my-orders" class="section">
 
       <div class="container section-title" data-aos="fade-up">

@@ -1,5 +1,6 @@
 /* custom.css: my own styles go here */
 
+/* Block: Define the site's shared Bootstrap color variables. */
 :root {
   --bs-primary: #214a34;
   --bs-success: #214a34;
@@ -16,10 +17,12 @@
   --bs-focus-ring-color: rgba(233, 162, 26, 0.25);
 }
 
+/* Block: Highlight description titles on section headings. */
 .section-title p .description-title {
   color: #d84831;
 }
 
+/* Block: Style primary and success buttons, including their states. */
 .btn-primary,
 .btn-success {
   --bs-btn-color: #fffdf8;
@@ -36,6 +39,7 @@
   --bs-btn-disabled-border-color: #214a34;
 }
 
+/* Block: Style danger buttons, including their states. */
 .btn-danger {
   --bs-btn-color: #fffdf8;
   --bs-btn-bg: #d84831;
@@ -51,6 +55,7 @@
   --bs-btn-disabled-border-color: #d84831;
 }
 
+/* Block: Style warning buttons, including their states. */
 .btn-warning {
   --bs-btn-color: #283a2e;
   --bs-btn-bg: #e9a21a;
@@ -66,6 +71,7 @@
   --bs-btn-disabled-border-color: #e9a21a;
 }
 
+/* Block: Style dark buttons, including their states. */
 .btn-dark {
   --bs-btn-color: #fffdf8;
   --bs-btn-bg: #1f432f;
@@ -81,8 +87,8 @@
   --bs-btn-disabled-border-color: #1f432f;
 }
 
-/* Make the pickup time dropdown look like the other form fields
-   (the template styles inputs but not <select> boxes) */
+/* Block: Style pickup time dropdowns to match the form fields.
+   The template normally styles inputs but not select boxes. */
 .book-a-table .php-email-form select {
   font-size: 14px;
   padding: 10px 15px;
@@ -93,10 +99,12 @@
   border-color: color-mix(in srgb, var(--default-color), transparent 80%);
 }
 
+/* Block: Highlight pickup time dropdowns when they receive focus. */
 .book-a-table .php-email-form select:focus {
   border-color: var(--accent-color);
 }
-/* The template styles text and email boxes but not password boxes, so copy the same look */
+
+/* Block: Style password fields like the template's text and email fields. */
 .contact .php-email-form input[type=password] {
   color: var(--default-color);
   background-color: color-mix(in srgb, var(--surface-color), transparent 50%);
@@ -107,16 +115,18 @@
   border-radius: 0;
 }
 
+/* Block: Highlight password fields when they receive focus. */
 .contact .php-email-form input[type=password]:focus {
   border-color: var(--accent-color);
 }
-/* Order page: make every meal picture the same height, cropped to fit the card */
+
+/* Block: Give every order-page meal image a consistent height and crop. */
 .order-item .card-img-top {
   height: 200px;
   object-fit: cover;
 }
 
-/* Keep the plus and minus box narrow */
+/* Block: Limit the width of the extras quantity control. */
 .extras-box {
   max-width: 140px;
 }

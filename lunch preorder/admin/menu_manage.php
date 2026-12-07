@@ -378,8 +378,8 @@ include "../includes/admin_header.php";
           <div class="col-lg-4">Meal</div>
           <div class="col-lg-2">Price ($)</div>
           <div class="col-lg-2">Extra price ($)</div>
-          <div class="col-lg-1">Available</div>
-          <div class="col-lg-1">Special</div>
+          <div class="col-lg-1" data-bs-toggle="tooltip" title="Untick when the meal is sold out">Available</div>
+          <div class="col-lg-1" data-bs-toggle="tooltip" title="Shows a red Daily Special label on the Menu page">Special</div>
           <div class="col-lg-2"></div>
         </div>
 
@@ -462,7 +462,7 @@ include "../includes/admin_header.php";
                 <button type="submit" class="btn btn-sm btn-danger">Save</button>
                 <!-- The form="..." part connects this button to the SEPARATE delete form below.
                      (A form cannot be placed inside another form, so the delete form sits outside this row.) -->
-                <button type="submit" class="btn btn-sm btn-outline-secondary" form="delete_form_<?php echo $item["ItemID"]; ?>">Delete</button>
+                <button type="submit" class="btn btn-sm btn-outline-secondary" form="delete_form_<?php echo $item["ItemID"]; ?>" data-bs-toggle="tooltip" title="Only meals that have never been ordered can be deleted">Delete</button>
               </div>
             </div>
 

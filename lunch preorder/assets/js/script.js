@@ -134,3 +134,9 @@ if (mealCards.length > 0) {
     // Block: Show the initial total when the order page opens.
     updateTotals();
 }
+// TOOLTIPS: find every element marked data-bs-toggle="tooltip" and switch its tooltip on
+var tooltipElements = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+
+for (var t = 0; t < tooltipElements.length; t++) {
+    new bootstrap.Tooltip(tooltipElements[t]);
+}

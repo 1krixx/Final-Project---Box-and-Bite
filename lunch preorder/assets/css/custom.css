@@ -130,3 +130,63 @@
 .extras-box {
   max-width: 140px;
 }
+/* TRANSITION: meal cards on the Order page lift when the mouse is over them */
+.order-item {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.order-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* TRANSITION: the plus and minus buttons shrink slightly when pressed */
+.plus-btn,
+.minus-btn {
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+.plus-btn:active,
+.minus-btn:active {
+  transform: scale(0.92);
+}
+
+/* TRANSITION: meal pictures on the Menu page grow slightly on hover */
+.menu-item .menu-img {
+  transition: transform 0.3s ease;
+}
+.menu-item:hover .menu-img {
+  transform: scale(1.04);
+}
+
+/* ANIMATION: red and green messages slide down and fade in */
+.alert {
+  animation: alert-slide 0.4s ease;
+}
+@keyframes alert-slide {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ACCESSIBILITY: a clear outline shows where the keyboard focus is (press Tab to see it) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+/* ACCESSIBILITY: people who turn off animations on their device get none */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* RESPONSIVE: on phones, make the meal pictures on the Order page shorter */
+@media (max-width: 576px) {
+  .order-item .card-img-top {
+    height: 160px;
+  }
+}

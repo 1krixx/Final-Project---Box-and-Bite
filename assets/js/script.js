@@ -1,5 +1,5 @@
 /*
-   script.js  (my own JavaScript)
+   
 
    This file works the plus and minus buttons and the live total
    on the Order page.

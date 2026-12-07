@@ -8,8 +8,7 @@
      Held     -> Collected, Cancel
    Collected and Cancelled orders are finished, so they get no buttons.
 
-   Notice the "../" in the include lines: this file is inside the admin folder,
-   so it has to go up one folder to find the includes folder.
+  
 */
 
 // Only staff may see this page

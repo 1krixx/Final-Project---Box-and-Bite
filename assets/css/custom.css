@@ -130,7 +130,7 @@
 .extras-box {
   max-width: 140px;
 }
-/* TRANSITION: meal cards on the Order page lift when the mouse is over them */
+/* slight animation: meal cards on the Order page lift when the mouse is over them */
 .order-item {
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -139,7 +139,7 @@
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
 }
 
-/* TRANSITION: the plus and minus buttons shrink slightly when pressed */
+/* slight animation: the plus and minus buttons shrink slightly when pressed */
 .plus-btn,
 .minus-btn {
   transition: background-color 0.2s ease, transform 0.1s ease;
@@ -149,7 +149,7 @@
   transform: scale(0.92);
 }
 
-/* TRANSITION: meal pictures on the Menu page grow slightly on hover */
+/* slight animation: meal pictures on the Menu page grow slightly on hover */
 .menu-item .menu-img {
   transition: transform 0.3s ease;
 }
@@ -157,7 +157,7 @@
   transform: scale(1.04);
 }
 
-/* ANIMATION: red and green messages slide down and fade in */
+/* animation: red and green messages slide down and fade in */
 .alert {
   animation: alert-slide 0.4s ease;
 }
@@ -166,7 +166,7 @@
   to   { opacity: 1; transform: translateY(0); }
 }
 
-/* ACCESSIBILITY: a clear outline shows where the keyboard focus is (press Tab to see it) */
+/* accessibility: a clear outline shows where the keyboard focus is (press Tab to see it) */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,

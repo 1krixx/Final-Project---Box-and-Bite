@@ -1,7 +1,7 @@
  
  <?php
 /*
-    the staff Daily Menu page
+  
 
    What staff can do here:
    - tick or untick "Available" for a meal (untick = sold out, it disappears from the
@@ -95,7 +95,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"])) {
             $save_days = array_unique($save_days);
         }
 
-        // CHECK THE PRICES: they must be numbers between 0 and 999.99
+        // price check: they must be numbers between 0 and 999.99
         // is_numeric() checks that the text is a number.
         if (!is_numeric($price) || !is_numeric($extra_price)) {
             $error = "Prices must be numbers, for example 12.50.";
@@ -114,7 +114,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"])) {
             mysqli_stmt_bind_param($update, "ddiii", $price, $extra_price, $is_available, $is_special, $item_id);
             mysqli_stmt_execute($update);
 
-            // CHANGE THE DAYS: the simplest way is to delete this meal's old schedule rows
+            // changing days: the simplest way is to delete this meal's old schedule rows
             // and then add one new row for each ticked day.
             $clear_days = mysqli_prepare($conn, "DELETE FROM menu_schedule WHERE ItemID = ?");
             mysqli_stmt_bind_param($clear_days, "i", $item_id);
@@ -132,9 +132,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"])) {
         }
     }
 
-    // ---------------------------------------------------------------
-    // ADD A NEW MEAL
-    // ---------------------------------------------------------------
+    
+    //adding a new meal
+    
     if ($_POST["action"] == "add_item") {
 
         // Read the form
@@ -158,7 +158,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"])) {
             $new_days = array_unique($new_days);   // remove repeats
         }
 
-        // CHECK EVERYTHING, one rule at a time
+        // checking every thing, one rule at a time
         if ($new_name == "" || strlen($new_name) > 100) {
             $error = "Please enter a meal name (up to 100 characters).";
 
@@ -183,7 +183,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"])) {
             $error = "Please tick at least one day.";
 
         } else {
-            // ALL GOOD. Save the meal. "sdsdss" = text, decimal, text, decimal, text, text.
+            //once all checks pass. Save the meal. "sdsdss" = text, decimal, text, decimal, text, text.
             // The meal is available by default, and not a special (the database sets those).
             $add = mysqli_prepare($conn, "INSERT INTO menu_items (ItemName, Price, ExtraLabel, ExtraPrice, Category, ImageFile)
                                           VALUES (?, ?, ?, ?, ?, ?)");
@@ -208,15 +208,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"])) {
         $add_failed = true;
     }
 
-    // ---------------------------------------------------------------
-    // DELETE A MEAL
-    // ---------------------------------------------------------------
+   
+    //deleting a meal
+    
     if ($_POST["action"] == "delete_item") {
 
         $item_id = (int)$_POST["item_id"];
 
         // Has this meal ever been ordered? Count the order rows that use it.
-        // (A meal that is part of an old order must NOT be deleted, or that old order
+        // (A meal that is part of an old order must not be deleted, or that old order
         // would lose its meal. The database also refuses it, because of the FOREIGN KEY.)
         $used = mysqli_prepare($conn, "SELECT COUNT(*) AS total FROM order_items WHERE ItemID = ?");
         mysqli_stmt_bind_param($used, "i", $item_id);
@@ -242,9 +242,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"])) {
         }
     }
 
-    // ---------------------------------------------------------------
-    // 2) MAKE EVERY MEAL AVAILABLE AGAIN
-    // ---------------------------------------------------------------
+    
+    // making every meal availiable again
+    
     if ($_POST["action"] == "reset_availability") {
         mysqli_query($conn, "UPDATE menu_items SET IsAvailable = 1");
 
@@ -254,7 +254,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"])) {
 }
 
 
-// GET ALL THE MEALS (to show on the page)
+// get all the meals, newest first. We will loop through them and print one form for each meal.
 $meals = mysqli_query($conn, "SELECT * FROM menu_items ORDER BY ItemID");
 
 // Staff header
@@ -297,7 +297,7 @@ include "../includes/admin_header.php";
           pages straight away. Click <strong>Save</strong> on a meal to keep your changes to it.
         </p>
 
-        <!-- ADD A NEW MEAL. <details> is a built-in HTML box that opens and closes when you click the
+        <!-- adding a new meal. <details> is a built-in HTML box that opens and closes when you click the
              title ("summary"). It is open already if the last attempt had a mistake. -->
         <details class="mb-4 border rounded p-3" <?php if ($add_failed) { echo "open"; } ?>>
           <summary><strong>Add a new meal</strong></summary>
@@ -367,14 +367,14 @@ include "../includes/admin_header.php";
           </form>
         </details>
 
-        <!-- RESET BUTTON: makes every meal available again. Use it at the start of each day,
+        <!-- reset button: makes every meal available again. Use it at the start of each day,
              because a meal you marked as sold out stays hidden until you tick it again. -->
         <form action="menu_manage.php" method="post" class="mb-4" onsubmit="return confirm('Make every meal available again?');">
           <input type="hidden" name="action" value="reset_availability">
           <button type="submit" class="btn btn-outline-secondary btn-sm">Make every meal available again</button>
         </form>
 
-        <!-- COLUMN TITLES (only shown on wide screens, "d-none d-lg-flex") -->
+        <!-- Column Titles (only shown on wide screens (too small for phones and some tablets)), "d-none d-lg-flex") -->
         <div class="row fw-bold border-bottom pb-2 d-none d-lg-flex">
           <div class="col-lg-4">Meal</div>
           <div class="col-lg-2">Price ($)</div>
@@ -385,7 +385,7 @@ include "../includes/admin_header.php";
         </div>
 
         <?php
-        // LOOP: one form (one row) for every meal
+        // loop: one form (one row) for every meal
         while ($item = mysqli_fetch_assoc($meals)) {
 
             // Find which days this meal is served and keep them in a list, for example (1, 4).
@@ -402,7 +402,7 @@ include "../includes/admin_header.php";
             }
         ?>
 
-          <!-- ONE FORM PER MEAL. The hidden boxes say which meal this is and what to do. -->
+          <!-- one form for each meal. The hidden boxes say which meal this is and what to do. -->
           <form action="menu_manage.php" method="post" class="row align-items-center border-bottom py-2 gy-2">
             <input type="hidden" name="action" value="save_item">
             <input type="hidden" name="item_id" value="<?php echo $item["ItemID"]; ?>">
@@ -415,7 +415,7 @@ include "../includes/admin_header.php";
               <small class="text-muted">(<?php echo htmlspecialchars($item["Category"]); ?>)</small>
               <br>
 
-              <!-- DAYS: one tick box per day. A box is ticked when the meal is served that day.
+              <!-- days -  one tick box per day. A box is ticked when the meal is served that day.
                    name="days[]" sends all the ticked days together as a list. -->
               <?php foreach ($day_names as $number => $short_name) { ?>
                 <div class="form-check form-check-inline">

@@ -272,7 +272,7 @@ include "../includes/admin_header.php";
                         <form action="dashboard.php" method="post">
                           <input type="hidden" name="order_id" value="<?php echo $order["OrderID"]; ?>">
                           <input type="hidden" name="new_status" value="Ready">
-                          <button type="submit" class="btn btn-sm btn-success">Ready</button>
+                          <button type="submit" class="btn btn-sm btn-success" data-bs-toggle="tooltip" title="The food is packed and waiting">Ready</button>
                         </form>
                       <?php } ?>
 
@@ -282,7 +282,7 @@ include "../includes/admin_header.php";
                         <form action="dashboard.php" method="post" onsubmit="return confirm('Mark order #<?php echo $order["OrderID"]; ?> as collected?');">
                           <input type="hidden" name="order_id" value="<?php echo $order["OrderID"]; ?>">
                           <input type="hidden" name="new_status" value="Collected">
-                          <button type="submit" class="btn btn-sm btn-dark">Collected</button>
+                          <button type="submit" class="btn btn-sm btn-dark" data-bs-toggle="tooltip" title="The customer picked it up">Collected</button>
                         </form>
                       <?php } ?>
 
@@ -293,7 +293,7 @@ include "../includes/admin_header.php";
                           <input type="hidden" name="order_id" value="<?php echo $order["OrderID"]; ?>">
                           <input type="hidden" name="new_status" value="Held">
                           <input type="text" name="staff_note" class="form-control form-control-sm" placeholder="Note (optional)" maxlength="255">
-                          <button type="submit" class="btn btn-sm btn-secondary">Hold</button>
+                          <button type="submit" class="btn btn-sm btn-secondary" data-bs-toggle="tooltip" title="The pickup time passed and the food is kept aside">Hold</button>
                         </form>
                       <?php } ?>
 
@@ -302,7 +302,7 @@ include "../includes/admin_header.php";
                         <form action="dashboard.php" method="post" onsubmit="return confirm('Cancel order #<?php echo $order["OrderID"]; ?>?');">
                           <input type="hidden" name="order_id" value="<?php echo $order["OrderID"]; ?>">
                           <input type="hidden" name="new_status" value="Cancelled">
-                          <button type="submit" class="btn btn-sm btn-outline-danger">Cancel</button>
+                          <button type="submit" class="btn btn-sm btn-outline-danger" data-bs-toggle="tooltip" title="Cancel this order">Cancel</button>
                         </form>
                       <?php } ?>
 

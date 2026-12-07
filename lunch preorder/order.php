@@ -287,10 +287,10 @@ include "includes/header.php";
                       (+$<?php echo number_format($item["ExtraPrice"], 2); ?> each)
                     </p>
                     <div class="input-group input-group-sm mb-3 extras-box">
-                      <button type="button" class="btn btn-outline-secondary minus-btn">-</button>
+                      <button type="button" class="btn btn-outline-secondary minus-btn" data-bs-toggle="tooltip" title="Remove one extra portion" aria-label="Remove one extra portion">-</button>
                       <input type="text" class="form-control text-center extras-count"
                              name="extras_<?php echo $item["ItemID"]; ?>" value="0" readonly>
-                      <button type="button" class="btn btn-outline-secondary plus-btn">+</button>
+                      <button type="button" class="btn btn-outline-secondary plus-btn" data-bs-toggle="tooltip" title="Add one extra portion" aria-label="Add one extra portion">+</button>
                     </div>
 
                     <p class="mb-0">Your price: <strong class="line-total">$0.00</strong></p>
@@ -324,7 +324,7 @@ include "includes/header.php";
               <p><strong>Pickup date:</strong> <?php echo $today_text; ?> (pickup only, we do not deliver)</p>
 
               <div class="mb-3">
-                <label for="pickup_time" class="form-label">Pickup time</label>
+                <label for="pickup_time" class="form-label" data-bs-toggle="tooltip" title="Only times that have not passed yet are shown">Pickup time</label>
                 <select class="form-select" name="pickup_time" id="pickup_time" required>
                   <option value="" selected disabled>Choose a time</option>
 
